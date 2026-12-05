@@ -44,11 +44,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796492516,
-        "narHash": "sha256-gVA2ja8mthjkn2trtJ0PkuFecpXq65nzbvk/tf/us7Y=",
+        "lastModified": 1796500038,
+        "narHash": "sha256-olPLe9JQG4ODu0OjrO24wDe3Gbm/wxO4HSmkQc1E874=",
         "owner": "iwanicki92",
         "repo": "nix-packages",
-        "rev": "7facec9b98e5543fb564de80c0fe4de1fd1431c7",
+        "rev": "769fe7a4cc2ea81a6891dae51062db1b226435e5",
         "type": "github"
       },
       "original": {
