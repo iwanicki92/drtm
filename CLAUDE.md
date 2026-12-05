@@ -54,7 +54,8 @@ Requires `cargo`/`rustc` (via rustup, with the `x86_64-unknown-uefi` and
 `x86_64-unknown-none` targets added) on `PATH`. If this machine's Rust
 toolchain lives somewhere other than the default `~/.rustup`/`~/.cargo`, set
 `RUSTUP_HOME`/`CARGO_HOME` accordingly first. Check for a machine-specific
-note before assuming defaults.
+note before assuming defaults. `nix develop` gives a shell with the pinned
+toolchain and everything else below.
 
 - Build the EFI binary: `cargo build` (target is `x86_64-unknown-uefi`, set
     via `.cargo/config.toml`, output at

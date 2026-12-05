@@ -42,6 +42,16 @@ for how it works and what it leaves out.
     - `swtpm`, which backs the emulated TPM the TPM-detection tests need
     - [uv](https://docs.astral.sh/uv/)
 
+With Nix, the flake's dev shell has all of these, and `task` and
+`pre-commit` too. Its Rust is the version that `rust-toolchain.toml` pins,
+with both targets. Its QEMU is built by [nix-packages][nix-packages] from
+our fork's `drtm-txt` branch, and the shell sets `DRTM_QEMU_BINARY` to it.
+To enter the shell, run this from the repository root:
+
+```sh
+nix develop
+```
+
 See [docs/development.md](docs/development.md) for setup details.
 
 ## Usage
@@ -158,5 +168,6 @@ Security Mastery Conference 2026 ([slides][talk-slides]):
 BSD-3-Clause, see [LICENSE](LICENSE).
 
 [glossary]: docs/design.md#glossary
+[nix-packages]: https://github.com/iwanicki92/nix-packages
 [talk]: https://cfp.3mdeb.com/bsmconf/talk/ZJWHCU/
 [talk-slides]: https://cfp.3mdeb.com/media/bsmconf/submissions/ZJWHCU/resources/20260924-drtm-on-amd-slides_5B8J8mF.pdf

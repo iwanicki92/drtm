@@ -57,6 +57,9 @@ so every launch boot needs our build, and so do these check outcomes:
 What those patches do, and what is still missing, is in
 [qemu-drtm-support.md](qemu-drtm-support.md).
 
+The Nix dev shell (see `docs/development.md`) has this build already, and sets
+`DRTM_QEMU_BINARY` to it. To build it yourself, run:
+
 ```sh
 git clone https://github.com/iwanicki92/qemu
 cd qemu && git checkout drtm-txt

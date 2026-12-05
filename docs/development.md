@@ -8,9 +8,20 @@ SPDX-License-Identifier: BSD-3-Clause
 
 ## Toolchain setup
 
-Install Rust via [rustup](https://rustup.rs/), then add the two targets. `drtm`
-itself is built for UEFI, and the Secure Loader and the DLME embedded in it are
-built for bare metal:
+`drtm` itself is built for UEFI, and the Secure Loader and the DLME embedded in
+it are built for bare metal. So Rust needs both targets.
+
+With Nix, the repository's flake has a dev shell with every tool this page and
+`docs/testing.md` use. Its Rust is the version that `rust-toolchain.toml` pins,
+with both targets, `rustfmt` and `clippy`. To enter the shell, run this from
+the repository root:
+
+```sh
+nix develop
+```
+
+Without Nix, install Rust via [rustup](https://rustup.rs/), then add the two
+targets:
 
 ```sh
 rustup target add x86_64-unknown-uefi x86_64-unknown-none
@@ -21,12 +32,12 @@ respects `RUSTUP_HOME`/`CARGO_HOME` to install elsewhere instead of the
 default `~/.rustup`/`~/.cargo`. Set those before running the installer if
 needed.
 
-System packages needed alongside it:
+These are needed alongside it:
 
-- `build-essential`: `rustc`'s host build scripts and proc-macros (e.g.
-  `proc-macro2`, `quote`) compile for the host target and need a C linker
-  (`cc`) even though the final binary targets `x86_64-unknown-uefi`, which
-  doesn't need one.
+- A C toolchain, such as `build-essential` on Debian and Ubuntu. `rustc`'s host
+  build scripts and proc-macros (e.g. `proc-macro2`, `quote`) compile for the
+  host target and need a C linker (`cc`), even though the final binary targets
+  `x86_64-unknown-uefi`, which doesn't need one.
 - [`uv`](https://docs.astral.sh/uv/): manages the Python test dependencies
   and their virtual environment, see `docs/testing.md`.
 - `swtpm` and [our QEMU build](testing.md#the-qemu-build): for the test suite.
@@ -50,7 +61,7 @@ QEMU tests recompute those values.
 ## Task runner
 
 Build, lint, and test are wrapped in a [Taskfile](https://taskfile.dev/)
-(install `task` via its own instructions):
+(in the dev shell, or install `task` via its own instructions):
 
 ```sh
 task build
@@ -249,18 +260,18 @@ written the day someone needs to read one by eye.
 
 Formatting and linting (Rust, Python, Markdown, spelling, license headers,
 generic hygiene checks) run via [pre-commit](https://pre-commit.com/), config in
-`.pre-commit-config.yaml`:
+`.pre-commit-config.yaml`. `pre-commit` is in the dev shell. Otherwise install
+it with `apt install pre-commit` or `pipx install pre-commit`. Then run:
 
 ```sh
-apt install pre-commit    # or: pipx install pre-commit
 pre-commit install        # wires it into git, runs on every commit
 pre-commit run --all-files    # run everything once, e.g. after cloning
 ```
 
-`cargo-fmt` and `cargo-clippy` hooks shell out to the local toolchain directly,
-so `rustup component add rustfmt clippy` is needed once too. Clippy runs five
-times: `drtm` for UEFI, `sl` for `x86_64-unknown-none` once per launch path,
-`dlme` for the same target, and `common` on the host with its tests.
+`cargo-fmt` and `cargo-clippy` hooks shell out to the local toolchain directly.
+Without Nix, `rustup component add rustfmt clippy` is needed once too. Clippy
+runs five times: `drtm` for UEFI, `sl` for `x86_64-unknown-none` once per launch
+path, `dlme` for the same target, and `common` on the host with its tests.
 
 ## Licensing
 
